@@ -20,7 +20,6 @@ class Vehicle(ABC):
     def get_capacity(self):
         return self.__capacity
 
-
     def set_capacity(self, capacity):
         try:
             if int(capacity) == capacity and capacity > 0:
@@ -47,14 +46,11 @@ class Jeepney(Vehicle):
         super().__init__(plate_number, capacity)
         self.__route = route
 
-
     def get_route(self):
         return self.__route
 
-
     def set_route(self, route):
         self.__route = route
-
 
     def compute_fare(self, distance_km):
         if distance_km <= 4:
@@ -72,22 +68,27 @@ class Tricycle(Vehicle):
         super().__init__(plate_number, capacity)
         self.__barangay = barangay
 
-
     def get_barangay(self):
         return self.__barangay
 
-
     def set_barangay(self, barangay):
         self.__barangay = barangay
-
 
     def compute_fare(self, distance_km):
         if distance_km <= 2:
             return 20.00
         return round(20.00 + (distance_km -2) * 5.00, 2)
 
-
     def describe(self):
         return f"Tricycle {self.__plate_number} | Barangay: {self.__barangay} | Seats: {self.__capacity}"
     
 # ===== Test code (Part 6 only) =====
+
+jeep = Jeepney("NXT 4521", 22, "Cubao - Quiapo")
+trike = Tricycle("TRX 108", 3, "San Isidro")
+print(jeep.describe())
+print(f"Jeepney fare, 3 km: {jeep.compute_fare(3):.2f}")
+print(f"Jeepney fare, 10 km: {jeep.compute_fare(10):.2f}")
+print(trike.describe())
+print(f"Tricycle fare, 2 km: {trike.compute_fare(2):.2f}")
+print(f"Tricycle fare, 5 km: {trike.compute_fare(5):.2f}")
